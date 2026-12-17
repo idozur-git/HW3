@@ -81,18 +81,24 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
-	}
-
+    	int length = Math.max(this.poly.length, polynomial.poly.length);
+    	double[] sum = new double[length];
+    	for (int i = 0; i < length; i++) {
+        	sum[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+    		}
+    	return new Polynomial(sum);
+}
 	/*
 	 * Multiplies this polynomial by the number a, and returns the result as a new polynomial.
 	 *
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] multiplied = new double[this.poly.length];
+		for (int i = 0; i < poly.length; i++){
+			multiplied[i] = a*poly[i];
+		}
+		return new Polynomial(multiplied);
 	}
 
 	/*
